@@ -184,11 +184,11 @@ function loginDialog() {
       <form id="login-form">
         <div class="field">
           <label for="login-email">E-mail</label>
-          <input id="login-email" name="email" type="email" autocomplete="email" required>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
         </div>
         <div class="field" style="margin-top: 16px">
           <label for="login-password">Senha</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
         </div>
         <p class="dialog-status" id="login-status" role="status"></p>
         <button class="button button-primary" type="submit">Continuar</button>
@@ -297,8 +297,7 @@ function progress(kind, current) {
 
 function field(formKey, name, label, options = {}) {
   const type = options.type || "text";
-  const defaultValue = options.value || "";
-  const value = valueFor(formKey, name, defaultValue);
+  const value = valueFor(formKey, name);
   const required = options.required === false ? "" : "required";
   const classes = options.full ? "field field-full" : "field";
   const id = `${formKey}-${name}`;
@@ -306,7 +305,8 @@ function field(formKey, name, label, options = {}) {
     const choices = options.select.map((choice) =>
       `<option value="${escapeHTML(choice)}" ${choice === value ? "selected" : ""}>${escapeHTML(choice)}</option>`
     ).join("");
-    return `<div class="${classes}"><label for="${id}">${escapeHTML(label)}${options.required === false ? "" : " *"}</label><select id="${id}" name="${escapeHTML(name)}" ${required}>${choices}</select></div>`;
+    const placeholder = `<option value="" disabled ${value ? "" : "selected"}>${escapeHTML(options.placeholder || "Selecione uma opção")}</option>`;
+    return `<div class="${classes}"><label for="${id}">${escapeHTML(label)}${options.required === false ? "" : " *"}</label><select id="${id}" name="${escapeHTML(name)}" ${required}>${placeholder}${choices}</select></div>`;
   }
   const inputMode = options.inputMode || (options.digitsOnly || options.mask ? "numeric" : "");
   const dataAttributes = [
@@ -317,6 +317,7 @@ function field(formKey, name, label, options = {}) {
   ].filter(Boolean).join(" ");
   const attributes = [
     options.autocomplete ? `autocomplete="${escapeHTML(options.autocomplete)}"` : "",
+    options.placeholder ? `placeholder="${escapeHTML(options.placeholder)}"` : "",
     inputMode ? `inputmode="${inputMode}"` : "",
     options.maxLength ? `maxlength="${options.maxLength}"` : "",
     options.pattern ? `pattern="${escapeHTML(options.pattern)}"` : "",
@@ -326,10 +327,11 @@ function field(formKey, name, label, options = {}) {
   return `<div class="${classes}"><label for="${id}">${escapeHTML(label)}${options.required === false ? "" : " *"}</label><input id="${id}" name="${escapeHTML(name)}" type="${type}" value="${escapeHTML(value)}" ${attributes}></div>`;
 }
 
-function textarea(formKey, name, label, value, options = {}) {
-  const current = valueFor(formKey, name, value);
+function textarea(formKey, name, label, options = {}) {
+  const current = valueFor(formKey, name);
   const required = options.required === false ? "" : "required";
-  return `<div class="field field-full"><label for="${formKey}-${name}">${escapeHTML(label)}${options.required === false ? "" : " *"}</label><textarea id="${formKey}-${name}" name="${escapeHTML(name)}" ${required}>${escapeHTML(current)}</textarea></div>`;
+  const placeholder = options.placeholder ? `placeholder="${escapeHTML(options.placeholder)}"` : "";
+  return `<div class="field field-full"><label for="${formKey}-${name}">${escapeHTML(label)}${options.required === false ? "" : " *"}</label><textarea id="${formKey}-${name}" name="${escapeHTML(name)}" ${placeholder} ${required}>${escapeHTML(current)}</textarea></div>`;
 }
 
 function workflowPage(kind, step, title, description, body, nextRoute, options = {}) {
@@ -362,11 +364,11 @@ function candidatePage(step) {
   if (step === 1) {
     const body = `
       <div class="field-grid">
-        ${field("candidate1", "name", "Nome completo", { lettersOnly: true, autocomplete: "name", full: true })}
-        ${field("candidate1", "cpf", "CPF", { mask: "cpf", maxDigits: 11, maxLength: 14, pattern: "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}" })}
+        ${field("candidate1", "name", "Nome completo", { lettersOnly: true, autocomplete: "name", placeholder: "Ex.: Maria da Silva", full: true })}
+        ${field("candidate1", "cpf", "CPF", { mask: "cpf", maxDigits: 11, maxLength: 14, pattern: "[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}", placeholder: "000.000.000-00" })}
         ${field("candidate1", "birth", "Data de nascimento", { type: "date" })}
-        ${field("candidate1", "phone", "Telefone", { type: "tel", autocomplete: "tel", digitsOnly: true, maxDigits: 11, pattern: "[0-9]{10,11}" })}
-        ${field("candidate1", "email", "E-mail", { type: "email", autocomplete: "email" })}
+        ${field("candidate1", "phone", "Telefone", { type: "tel", autocomplete: "tel", mask: "phone", maxDigits: 11, maxLength: 15, pattern: "\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}", placeholder: "(11) 91234-5678" })}
+        ${field("candidate1", "email", "E-mail", { type: "email", autocomplete: "email", placeholder: "nome@exemplo.com" })}
       </div>
       <aside class="trust-panel"><h2>Seu talento em primeiro lugar</h2><p>As informações pessoais ajudam a identificar seu cadastro. Revise seus dados antes de continuar.</p></aside>`;
     return workflowPage("candidate", 1, "Dados pessoais", "Vamos começar pelo básico para conectar você às oportunidades certas.", body, "candidato/perfil");
@@ -374,38 +376,38 @@ function candidatePage(step) {
   if (step === 2) {
     const body = `
       <div class="field-grid">
-        ${field("candidate2", "education", "Escolaridade", { value: "Superior completo", select: ["Ensino médio completo", "Superior cursando", "Superior completo", "Pós-graduação"] })}
-        ${field("candidate2", "course", "Curso / formação", { value: "Design digital" })}
+        ${field("candidate2", "education", "Escolaridade", { placeholder: "Selecione sua escolaridade", select: ["Ensino médio completo", "Superior cursando", "Superior completo", "Pós-graduação"] })}
+        ${field("candidate2", "course", "Curso / formação", { placeholder: "Ex.: Administração" })}
       </div>
       <section class="form-inset">
         <h2>Experiência profissional</h2>
         <div class="field-grid">
-          ${field("candidate2", "role", "Cargo", { value: "Designer de produto", full: true })}
-          ${field("candidate2", "company", "Empresa", { value: "Estúdio Exemplo" })}
-          ${field("candidate2", "period", "Período", { value: "2022 — atual" })}
+          ${field("candidate2", "role", "Cargo", { placeholder: "Ex.: Analista de marketing", full: true })}
+          ${field("candidate2", "company", "Empresa", { placeholder: "Ex.: Empresa atual" })}
+          ${field("candidate2", "period", "Período", { placeholder: "Ex.: 2022 a 2025" })}
         </div>
       </section>
       <div class="field-grid">
-        ${textarea("candidate2", "skills", "Habilidades", "Design de interfaces, pesquisa com usuários, Figma")}
-        ${textarea("candidate2", "interests", "Áreas de interesse", "Design de produto, experiência do usuário e produtos digitais")}
+        ${textarea("candidate2", "skills", "Habilidades", { placeholder: "Ex.: Excel, análise de dados, comunicação" })}
+        ${textarea("candidate2", "interests", "Áreas de interesse", { placeholder: "Ex.: Marketing digital, análise de dados" })}
       </div>`;
     return workflowPage("candidate", 2, "Perfil profissional", "Mostre sua trajetória e os talentos que você quer colocar em prática.", body, "candidato/preferencias");
   }
   if (step === 3) {
     const body = `
       <div class="field-grid">
-        ${field("candidate3", "area", "Área profissional desejada", { value: "Design de produto", full: true })}
-        ${field("candidate3", "location", "Localização", { value: "São Paulo, SP", full: true })}
+        ${field("candidate3", "area", "Área profissional desejada", { placeholder: "Ex.: Tecnologia", full: true })}
+        ${field("candidate3", "location", "Localização", { placeholder: "Ex.: São Paulo, SP ou Remoto", full: true })}
         <fieldset class="field field-full" style="border: 0; padding: 0; margin: 0">
           <legend class="field-label">Modalidade de trabalho *</legend>
           <div class="choice-grid modality-grid">
             ${["Presencial", "Híbrido", "Remoto"].map((mode) => {
-              const checked = valueFor("candidate3", "mode", "Híbrido") === mode;
+              const checked = valueFor("candidate3", "mode") === mode;
               return `<label class="choice-card modality-option"><input type="radio" name="mode" value="${mode}" ${checked ? "checked" : ""} required>${mode}</label>`;
             }).join("")}
           </div>
         </fieldset>
-        ${field("candidate3", "contract", "Tipo de vaga", { value: "Tempo integral (CLT)", select: ["Tempo integral (CLT)", "Pessoa jurídica (PJ)", "Estágio", "Temporário"], full: true })}
+        ${field("candidate3", "contract", "Tipo de vaga", { placeholder: "Selecione o tipo de vaga", select: ["Tempo integral (CLT)", "Pessoa jurídica (PJ)", "Estágio", "Temporário"], full: true })}
       </div>
       <p class="form-footnote">Escolha uma modalidade de trabalho para revisar no resumo.</p>`;
     return workflowPage("candidate", 3, "Preferências", "Conte o que faz sentido para o seu próximo passo profissional.", body, "candidato/revisao");
@@ -414,25 +416,25 @@ function candidatePage(step) {
 }
 
 function reviewRows(formKey, fields) {
-  return fields.map(([label, name, fallback]) =>
-    `<p><strong>${escapeHTML(label)}:</strong> ${escapeHTML(valueFor(formKey, name, fallback))}</p>`
-  ).join("");
+  return fields.map(([label, name]) => {
+    const value = valueFor(formKey, name);
+    return `<p><strong>${escapeHTML(label)}:</strong> ${value ? escapeHTML(value) : "Não informado"}</p>`;
+  }).join("");
 }
 
 function candidateReviewPage() {
-  const candidateName = valueFor("candidate1", "name", "Ana Souza");
   const body = `
     <section class="review-panel">
       <h2>Dados pessoais</h2>
-      ${reviewRows("candidate1", [["Nome", "name", "Ana Souza"], ["E-mail", "email", "ana@example.com"], ["Telefone", "phone", "(11) 90000-0000"]])}
+      ${reviewRows("candidate1", [["Nome", "name"], ["E-mail", "email"], ["Telefone", "phone"]])}
     </section>
     <section class="review-panel">
       <h2>Perfil profissional</h2>
-      ${reviewRows("candidate2", [["Formação", "course", "Design digital"], ["Experiência", "role", "Designer de produto"], ["Habilidades", "skills", "Design de interfaces, pesquisa com usuários, Figma"]])}
+      ${reviewRows("candidate2", [["Formação", "course"], ["Experiência", "role"], ["Habilidades", "skills"]])}
     </section>
     <section class="review-panel">
       <h2>Preferências</h2>
-      ${reviewRows("candidate3", [["Área", "area", "Design de produto"], ["Localização", "location", "São Paulo, SP"], ["Modalidade", "mode", "Híbrido"], ["Tipo de vaga", "contract", "Tempo integral (CLT)"]])}
+      ${reviewRows("candidate3", [["Área", "area"], ["Localização", "location"], ["Modalidade", "mode"], ["Tipo de vaga", "contract"]])}
     </section>
     <fieldset class="notification-group">
       <legend>Preferências de notificação</legend>
@@ -445,7 +447,8 @@ function candidateReviewPage() {
 }
 
 function candidateCompletePage() {
-  const name = escapeHTML(valueFor("candidate1", "name", "Ana"));
+  const name = valueFor("candidate1", "name");
+  const greeting = name ? `${escapeHTML(name.split(" ")[0])},` : "Olá,";
   return `
     ${header()}
     <main class="workflow-main">
@@ -453,7 +456,7 @@ function candidateCompletePage() {
         <section class="confirmation-card">
           <img class="success-mark" src="${ICON.approved}" alt="">
           <h1>Seu perfil está pronto!</h1>
-          <p>${name.split(" ")[0]}, seu próximo passo começa aqui. Explore as oportunidades e candidate-se às vagas que combinam com você.</p>
+          <p>${greeting} seu próximo passo começa aqui. Explore as oportunidades e candidate-se às vagas que combinam com você.</p>
           <div class="review-panel" style="width: 100%">
             <h2>Agora é com você</h2>
             <p>1. Encontre vagas na sua área.<br>2. Confira os requisitos da oportunidade.<br>3. Escolha onde quer construir seu futuro.</p>
@@ -475,9 +478,9 @@ function companyPage(step) {
   if (step === 1) {
     const body = `
       <div class="field-grid">
-        ${field("company1", "companyName", "Nome da empresa", { lettersOnly: true, full: true })}
-        ${field("company1", "cnpj", "CNPJ", { mask: "cnpj", maxDigits: 14, maxLength: 18, pattern: "[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}/[0-9]{4}-[0-9]{2}", full: true })}
-        ${field("company1", "segment", "Segmento", { full: true })}
+        ${field("company1", "companyName", "Nome da empresa", { lettersOnly: true, placeholder: "Ex.: Empresa Exemplo", full: true })}
+        ${field("company1", "cnpj", "CNPJ", { mask: "cnpj", maxDigits: 14, maxLength: 18, pattern: "[0-9]{2}\\.[0-9]{3}\\.[0-9]{3}/[0-9]{4}-[0-9]{2}", placeholder: "00.000.000/0000-00", full: true })}
+        ${field("company1", "segment", "Segmento", { placeholder: "Ex.: Tecnologia", full: true })}
       </div>
       <aside class="trust-panel"><h2>Um ambiente de confiança</h2><p>O cadastro empresarial passa por uma análise da RecrutAqui antes da disponibilização de vagas.</p></aside>`;
     return workflowPage("company", 1, "Cadastro empresarial", "Vamos conhecer a empresa que está pronta para encontrar novos talentos.", body, "empresa/contato");
@@ -485,9 +488,9 @@ function companyPage(step) {
   if (step === 2) {
     const body = `
       <div class="field-grid">
-        ${field("company2", "contactName", "Nome do responsável", { lettersOnly: true, full: true })}
-        ${field("company2", "phone", "Telefone", { type: "tel", digitsOnly: true, maxDigits: 11, pattern: "[0-9]{10,11}" })}
-        ${field("company2", "email", "E-mail corporativo", { type: "email" })}
+        ${field("company2", "contactName", "Nome do responsável", { lettersOnly: true, placeholder: "Ex.: João da Silva", full: true })}
+        ${field("company2", "phone", "Telefone", { type: "tel", mask: "phone", maxDigits: 11, maxLength: 15, pattern: "\\([0-9]{2}\\) [0-9]{4,5}-[0-9]{4}", placeholder: "(11) 91234-5678" })}
+        ${field("company2", "email", "E-mail corporativo", { type: "email", placeholder: "contato@empresa.com" })}
       </div>
       <aside class="trust-panel"><h2>Mantenha o contato atualizado</h2><p>O retorno da análise será enviado para o e-mail corporativo informado.</p></aside>`;
     return workflowPage("company", 2, "Contato", "Com quem podemos conversar sobre as suas oportunidades?", body, "empresa/apresentacao");
@@ -495,13 +498,13 @@ function companyPage(step) {
   if (step === 3) {
     const body = `
       <div class="field-grid">
-        ${textarea("company3", "description", "Descrição da empresa", "")}
-        ${textarea("company3", "openings", "Quais vagas deseja disponibilizar?", "")}
+        ${textarea("company3", "description", "Descrição da empresa", { placeholder: "Ex.: Conte um pouco sobre a empresa e sua cultura." })}
+        ${textarea("company3", "openings", "Quais vagas deseja disponibilizar?", { placeholder: "Ex.: Desenvolvedor front-end, analista de marketing." })}
       </div>
       <aside class="review-panel">
         <h2>Antes de enviar</h2>
-        ${reviewRows("company1", [["Empresa", "companyName", "Conecta Exemplo"], ["Segmento", "segment", "Tecnologia e serviços digitais"]])}
-        ${reviewRows("company2", [["Responsável", "contactName", "Marina Lima"], ["Contato", "email", "marina@example.com"]])}
+        ${reviewRows("company1", [["Empresa", "companyName"], ["Segmento", "segment"]])}
+        ${reviewRows("company2", [["Responsável", "contactName"], ["Contato", "email"]])}
         <p style="margin-top: 8px">Ao enviar, seu cadastro será encaminhado para análise. As vagas ainda não serão publicadas.</p>
       </aside>`;
     return workflowPage("company", 3, "Apresentação", "Mostre o que torna sua empresa um bom lugar para trabalhar.", body, "empresa/analise", { submitText: "Enviar para análise" });
@@ -518,7 +521,7 @@ function companyCompletePage() {
           <img class="success-mark" src="${ICON.approved}" alt="">
           <p class="eyebrow">EMPRESA &nbsp;/&nbsp; CONFIRMAÇÃO</p>
           <h1>Cadastro enviado para análise.</h1>
-          <p>Recebemos as informações demonstrativas da ${escapeHTML(valueFor("company1", "companyName", "Conecta Exemplo"))}. A equipe da RecrutAqui analisaria o cadastro antes da publicação de qualquer vaga.</p>
+          <p>Recebemos as informações demonstrativas da ${escapeHTML(valueFor("company1", "companyName", "empresa informada"))}. A equipe da RecrutAqui analisaria o cadastro antes da publicação de qualquer vaga.</p>
           <div class="review-panel" style="width: 100%">
             <h2>Próximas etapas</h2>
             <p>01 &nbsp; Cadastro recebido<br>02 &nbsp; Análise das informações<br>03 &nbsp; Retorno para o contato responsável</p>
@@ -632,9 +635,15 @@ document.addEventListener("input", (event) => {
   if (!(input instanceof HTMLInputElement)) return;
 
   if (input.dataset.inputMask) {
-    const mask = input.dataset.inputMask === "cpf" ? "###.###.###-##" : "##.###.###/####-##";
     const maxDigits = Number(input.dataset.maxDigits);
     const digits = input.value.replace(/\D/g, "").slice(0, maxDigits);
+    const mask = input.dataset.inputMask === "cpf"
+      ? "###.###.###-##"
+      : input.dataset.inputMask === "cnpj"
+        ? "##.###.###/####-##"
+        : digits.length > 10
+          ? "(##) #####-####"
+          : "(##) ####-####";
     const digitsBeforeCaret = input.value.slice(0, input.selectionStart || 0).replace(/\D/g, "").length;
     let digitIndex = 0;
     let formatted = "";
