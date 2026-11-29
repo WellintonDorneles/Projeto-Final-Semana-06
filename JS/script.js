@@ -98,7 +98,6 @@ const companySteps = [
 const state = {
   forms: {},
   selectedJob: "designer",
-  activeCategory: "Todas as áreas",
   listingQuery: "",
   listingLocation: ""
 };
@@ -196,174 +195,6 @@ function loginDialog() {
         <a class="button button-outline" style="margin-left: 8px" href="#candidato/dados">Criar meu perfil</a>
       </form>
     </dialog>`;
-}
-
-function landingPage() {
-  return `
-    ${header()}
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-main">
-          <div class="hero-copy">
-            <p class="eyebrow"><img src="${ICON.check}" alt=""> TALENTO E OPORTUNIDADE, AQUI.</p>
-            <h1 id="hero-title">O próximo passo da sua carreira começa aqui.</h1>
-            <p>Conectamos você a vagas que combinam com o seu perfil. Menos caminhos complicados. Mais possibilidades para o seu futuro.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#vagas">Encontrar vagas</a>
-              <a class="button button-outline" href="#empresa/cadastro">Sou empresa</a>
-            </div>
-            <p class="trust-note"><img src="${ICON.check}" alt=""> Cadastro gratuito para candidatos</p>
-          </div>
-          <div class="preview-card">
-            <h2 class="preview-title"><img src="${ICON.briefcase}" alt=""> Seu talento encontra o lugar certo.</h2>
-            <div class="preview-opportunity">
-              <span class="tag">OPORTUNIDADE EM DESTAQUE</span>
-              <h2>Designer de produto</h2>
-              <p>Tecnologia • São Paulo, SP</p>
-              <div class="tag-row"><span class="tag">Híbrido</span><span class="tag">Tempo integral</span></div>
-              <a class="preview-link" href="#vaga/designer">Conhecer a vaga →</a>
-            </div>
-            <p class="preview-caption">Encontre. Conecte. Recomece.</p>
-          </div>
-        </div>
-        <form class="search-panel" id="home-search">
-          <div class="search-field">
-            <img src="${ICON.search}" alt="">
-            <div>
-              <label for="home-keyword">O QUE VOCÊ PROCURA?</label>
-              <input id="home-keyword" name="keyword" placeholder="Cargo ou palavra-chave">
-            </div>
-          </div>
-          <div class="search-field">
-            <img src="${ICON.pinSmall}" alt="">
-            <div>
-              <label for="home-location">ONDE?</label>
-              <input id="home-location" name="location" placeholder="Cidade ou trabalho remoto">
-            </div>
-          </div>
-          <button class="button button-primary" type="submit">Buscar vagas</button>
-        </form>
-      </section>
-
-      <section class="section" id="como-funciona">
-        <div class="section-inner">
-          <div class="section-heading">
-            <p class="eyebrow">SEU FUTURO, SEM COMPLICAÇÃO</p>
-            <h2>Uma conexão. Novas possibilidades.</h2>
-            <p>Da criação do perfil à candidatura, cada etapa é simples e direta.</p>
-          </div>
-          <div class="steps-grid">
-            <article class="step-card">
-              <div class="step-meta"><img src="${ICON.person}" alt=""><span>01</span></div>
-              <h3>Crie seu perfil</h3>
-              <p>Conte sua experiência, suas habilidades e o que você busca para o próximo passo.</p>
-            </article>
-            <article class="step-card">
-              <div class="step-meta"><img src="${ICON.searchGreen}" alt=""><span>02</span></div>
-              <h3>Encontre sua vaga</h3>
-              <p>Explore oportunidades por área, localização e modelo de trabalho.</p>
-            </article>
-            <article class="step-card">
-              <div class="step-meta"><img src="${ICON.send}" alt=""><span>03</span></div>
-              <h3>Dê o próximo passo</h3>
-              <p>Candidate-se às vagas que fazem sentido para você e acompanhe sua jornada.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-soft" id="vagas-destaque">
-        <div class="section-inner">
-          <div class="section-heading">
-            <p class="eyebrow">ENCONTRE SEU LUGAR</p>
-            <h2>Oportunidades para ir além.</h2>
-            <p>Uma amostra do que você pode encontrar. Vagas ilustrativas.</p>
-          </div>
-          <div class="filter-row" role="group" aria-label="Filtrar por área">
-            ${["Todas as áreas", "Tecnologia", "Marketing", "Design"].map((category, index) =>
-              `<button class="filter-chip" type="button" data-category-filter="${escapeHTML(category)}" aria-pressed="${index === 0}">${escapeHTML(category)}</button>`
-            ).join("")}
-          </div>
-          <div class="job-grid" id="home-job-grid">${jobCards()}</div>
-          <div class="center-action"><a class="button button-outline" href="#vagas">Explorar todas as vagas</a></div>
-        </div>
-      </section>
-
-      <section class="section" id="para-empresas">
-        <div class="section-inner company-section">
-          <div class="company-copy">
-            <p class="eyebrow">PARA QUEM CONTRATA</p>
-            <h2>O talento certo faz a diferença.</h2>
-            <p>Aproximamos sua empresa de profissionais que querem construir o próximo capítulo com você.</p>
-            <ul class="benefit-list">
-              <li><img src="${ICON.check}" alt=""> Divulgue suas oportunidades</li>
-              <li><img src="${ICON.check}" alt=""> Encontre perfis alinhados à sua equipe</li>
-              <li><img src="${ICON.check}" alt=""> Simplifique a conexão com candidatos</li>
-            </ul>
-            <a class="button button-primary" href="#empresa/cadastro">Quero encontrar talentos</a>
-          </div>
-          <div class="company-message">
-            <img class="company-message-mark" src="${ICON.logo}" alt="">
-            <h3>Pessoas certas.<br>Novos caminhos.</h3>
-            <p>De um lado, potencial.<br>Do outro, oportunidades.<br>No meio, a RecrutAqui.</p>
-            <span class="tag">Recrutamento digital. Conexão humana.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="perguntas">
-        <div class="section-inner faq-layout">
-          <div class="section-heading">
-            <p class="eyebrow">PODE PERGUNTAR</p>
-            <h2>Seu próximo passo, sem dúvidas.</h2>
-            <p>Informação clara para começar com confiança.</p>
-          </div>
-          <div>
-            <details class="faq-item">
-              <summary>Preciso pagar para me candidatar?</summary>
-              <p>Não. O cadastro de candidato e a busca por oportunidades são gratuitos.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Posso procurar vagas remotas?</summary>
-              <p>Sim. Use os filtros para explorar oportunidades remotas, híbridas ou presenciais.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Como encontro uma vaga para o meu perfil?</summary>
-              <p>Explore as oportunidades por área e confira a descrição, os requisitos e o modelo de trabalho.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Como a minha empresa pode participar?</summary>
-              <p>Cadastre as informações da sua empresa para iniciar o processo demonstrativo de análise.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta-strip">
-        <div class="cta-inner">
-          <div><h2>Seu futuro merece esse encontro.</h2><p>Crie seu perfil e esteja preparado para novas possibilidades.</p></div>
-          <div class="cta-actions">
-            <a class="button button-primary" href="#candidato/dados">Criar meu perfil</a>
-            <a class="button button-outline" href="#empresa/cadastro">Sou empresa</a>
-          </div>
-        </div>
-      </section>
-    </main>
-    ${footer()}
-    ${loginDialog()}`;
-}
-
-function jobCards(category = "Todas as áreas") {
-  const visibleJobs = jobs.filter((job) => category === "Todas as áreas" || job.category === category);
-  return visibleJobs.map((job) => `
-    <a class="job-card" href="#vaga/${job.id}" data-job-card data-category="${escapeHTML(job.category)}">
-      <span class="job-card-category"><img src="${ICON.briefcase}" alt="">${escapeHTML(job.category)}</span>
-      <h3>${escapeHTML(job.title)}</h3>
-      <p>${escapeHTML(job.company)}</p>
-      <span class="job-card-category"><img src="${ICON.pinSmall}" alt="">${escapeHTML(job.location)}</span>
-      <div class="job-tags"><span class="tag">${escapeHTML(job.mode)}</span><span class="tag">${escapeHTML(job.level)}</span></div>
-      <span class="job-card-link">Ver oportunidade <img src="${ICON.arrow}" alt=""></span>
-    </a>`).join("");
 }
 
 function listingPage() {
@@ -707,7 +538,7 @@ function getRoute() {
 
 function pageFor(route) {
   if (route === "inicio" || route === "como-funciona" || route === "vagas-destaque" || route === "para-empresas" || route === "perguntas" || route === "privacidade" || route === "termos") {
-    return landingPage();
+    return null;
   }
   if (route === "vagas") return listingPage();
   if (route.startsWith("vaga/")) {
@@ -720,7 +551,7 @@ function pageFor(route) {
   const companyRoute = companySteps.findIndex(([, path]) => path === route);
   if (companyRoute >= 0) return companyPage(companyRoute + 1);
   if (route === "empresa/analise") return companyCompletePage();
-  return landingPage();
+  return null;
 }
 
 function saveForm(form) {
@@ -754,7 +585,13 @@ function restoreFormValues() {
 
 function render() {
   const route = getRoute();
-  APP.innerHTML = pageFor(route);
+  const page = pageFor(route);
+  if (page === null) {
+    const homePage = document.getElementById("home-page-template");
+    APP.replaceChildren(homePage.content.cloneNode(true));
+  } else {
+    APP.innerHTML = page;
+  }
   restoreFormValues();
 
   if (route === "inicio" || ["como-funciona", "vagas-destaque", "para-empresas", "perguntas"].includes(route)) {
@@ -770,12 +607,13 @@ function render() {
 document.addEventListener("click", (event) => {
   const filter = event.target.closest("[data-category-filter]");
   if (filter) {
-    state.activeCategory = filter.dataset.categoryFilter;
     APP.querySelectorAll("[data-category-filter]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button === filter));
     });
-    const grid = document.getElementById("home-job-grid");
-    if (grid) grid.innerHTML = jobCards(state.activeCategory);
+    APP.querySelectorAll("[data-job-card]").forEach((card) => {
+      card.hidden = filter.dataset.categoryFilter !== "Todas as áreas" &&
+        card.dataset.category !== filter.dataset.categoryFilter;
+    });
   }
 
   const applyLink = event.target.closest("[data-apply-to]");

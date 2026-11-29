@@ -9,6 +9,252 @@
 </head>
 <body>
     <div id="app"></div>
+    <template id="home-page-template">
+        <header class="site-header">
+            <a class="brand" href="#inicio" aria-label="RecrutAqui - início">
+                <img class="brand-mark" src="assets/figma-06.svg" alt="">
+                <span class="brand-name">Recrut<span>Aqui</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="#vagas">Encontrar vagas</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#para-empresas">Para empresas</a>
+            </nav>
+            <div class="header-actions">
+                <button class="login-link" type="button" data-open-login>Entrar</button>
+                <a class="button button-primary header-cta" href="#candidato/dados">Criar meu perfil</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-main">
+                    <div class="hero-copy">
+                        <p class="eyebrow"><img src="assets/figma-01.svg" alt=""> TALENTO E OPORTUNIDADE, AQUI.</p>
+                        <h1 id="hero-title">O próximo passo da sua carreira começa aqui.</h1>
+                        <p>Conectamos você a vagas que combinam com o seu perfil. Menos caminhos complicados. Mais possibilidades para o seu futuro.</p>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#vagas">Encontrar vagas</a>
+                            <a class="button button-outline" href="#empresa/cadastro">Sou empresa</a>
+                        </div>
+                        <p class="trust-note"><img src="assets/figma-01.svg" alt=""> Cadastro gratuito para candidatos</p>
+                    </div>
+                    <div class="preview-card">
+                        <h2 class="preview-title"><img src="assets/figma-03.svg" alt=""> Seu talento encontra o lugar certo.</h2>
+                        <div class="preview-opportunity">
+                            <span class="tag">OPORTUNIDADE EM DESTAQUE</span>
+                            <h2>Designer de produto</h2>
+                            <p>Tecnologia • São Paulo, SP</p>
+                            <div class="tag-row"><span class="tag">Híbrido</span><span class="tag">Tempo integral</span></div>
+                            <a class="preview-link" href="#vaga/designer">Conhecer a vaga →</a>
+                        </div>
+                        <p class="preview-caption">Encontre. Conecte. Recomece.</p>
+                    </div>
+                </div>
+                <form class="search-panel" id="home-search">
+                    <div class="search-field">
+                        <img src="assets/figma-05.svg" alt="">
+                        <div>
+                            <label for="home-keyword">O QUE VOCÊ PROCURA?</label>
+                            <input id="home-keyword" name="keyword" placeholder="Cargo ou palavra-chave">
+                        </div>
+                    </div>
+                    <div class="search-field">
+                        <img src="assets/figma-09.svg" alt="">
+                        <div>
+                            <label for="home-location">ONDE?</label>
+                            <input id="home-location" name="location" placeholder="Cidade ou trabalho remoto">
+                        </div>
+                    </div>
+                    <button class="button button-primary" type="submit">Buscar vagas</button>
+                </form>
+            </section>
+
+            <section class="section" id="como-funciona">
+                <div class="section-inner">
+                    <div class="section-heading">
+                        <p class="eyebrow">SEU FUTURO, SEM COMPLICAÇÃO</p>
+                        <h2>Uma conexão. Novas possibilidades.</h2>
+                        <p>Da criação do perfil à candidatura, cada etapa é simples e direta.</p>
+                    </div>
+                    <div class="steps-grid">
+                        <article class="step-card">
+                            <div class="step-meta"><img src="assets/figma-02.svg" alt=""><span>01</span></div>
+                            <h3>Crie seu perfil</h3>
+                            <p>Conte sua experiência, suas habilidades e o que você busca para o próximo passo.</p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-meta"><img src="assets/figma-04.svg" alt=""><span>02</span></div>
+                            <h3>Encontre sua vaga</h3>
+                            <p>Explore oportunidades por área, localização e modelo de trabalho.</p>
+                        </article>
+                        <article class="step-card">
+                            <div class="step-meta"><img src="assets/figma-07.svg" alt=""><span>03</span></div>
+                            <h3>Dê o próximo passo</h3>
+                            <p>Candidate-se às vagas que fazem sentido para você e acompanhe sua jornada.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-soft" id="vagas-destaque">
+                <div class="section-inner">
+                    <div class="section-heading">
+                        <p class="eyebrow">ENCONTRE SEU LUGAR</p>
+                        <h2>Oportunidades para ir além.</h2>
+                        <p>Uma amostra do que você pode encontrar. Vagas ilustrativas.</p>
+                    </div>
+                    <div class="filter-row" role="group" aria-label="Filtrar por área">
+                        <button class="filter-chip" type="button" data-category-filter="Todas as áreas" aria-pressed="true">Todas as áreas</button>
+                        <button class="filter-chip" type="button" data-category-filter="Tecnologia" aria-pressed="false">Tecnologia</button>
+                        <button class="filter-chip" type="button" data-category-filter="Marketing" aria-pressed="false">Marketing</button>
+                        <button class="filter-chip" type="button" data-category-filter="Design" aria-pressed="false">Design</button>
+                    </div>
+                    <div class="job-grid" id="home-job-grid">
+                        <a class="job-card" href="#vaga/designer" data-job-card data-category="Design">
+                            <span class="job-card-category"><img src="assets/figma-03.svg" alt="">Design</span>
+                            <h3>Designer de produto</h3>
+                            <p>Empresa de tecnologia</p>
+                            <span class="job-card-category"><img src="assets/figma-09.svg" alt="">São Paulo, SP</span>
+                            <div class="job-tags"><span class="tag">Híbrido</span><span class="tag">Pleno</span></div>
+                            <span class="job-card-link">Ver oportunidade <img src="assets/figma-10.svg" alt=""></span>
+                        </a>
+                        <a class="job-card" href="#vaga/marketing" data-job-card data-category="Marketing">
+                            <span class="job-card-category"><img src="assets/figma-03.svg" alt="">Marketing</span>
+                            <h3>Analista de marketing</h3>
+                            <p>Agência digital</p>
+                            <span class="job-card-category"><img src="assets/figma-09.svg" alt="">Remoto</span>
+                            <div class="job-tags"><span class="tag">Remoto</span><span class="tag">Júnior</span></div>
+                            <span class="job-card-link">Ver oportunidade <img src="assets/figma-10.svg" alt=""></span>
+                        </a>
+                        <a class="job-card" href="#vaga/frontend" data-job-card data-category="Tecnologia">
+                            <span class="job-card-category"><img src="assets/figma-03.svg" alt="">Tecnologia</span>
+                            <h3>Desenvolvedor front-end</h3>
+                            <p>Empresa de software</p>
+                            <span class="job-card-category"><img src="assets/figma-09.svg" alt="">Belo Horizonte, MG</span>
+                            <div class="job-tags"><span class="tag">Híbrido</span><span class="tag">Pleno</span></div>
+                            <span class="job-card-link">Ver oportunidade <img src="assets/figma-10.svg" alt=""></span>
+                        </a>
+                    </div>
+                    <div class="center-action"><a class="button button-outline" href="#vagas">Explorar todas as vagas</a></div>
+                </div>
+            </section>
+
+            <section class="section" id="para-empresas">
+                <div class="section-inner company-section">
+                    <div class="company-copy">
+                        <p class="eyebrow">PARA QUEM CONTRATA</p>
+                        <h2>O talento certo faz a diferença.</h2>
+                        <p>Aproximamos sua empresa de profissionais que querem construir o próximo capítulo com você.</p>
+                        <ul class="benefit-list">
+                            <li><img src="assets/figma-01.svg" alt=""> Divulgue suas oportunidades</li>
+                            <li><img src="assets/figma-01.svg" alt=""> Encontre perfis alinhados à sua equipe</li>
+                            <li><img src="assets/figma-01.svg" alt=""> Simplifique a conexão com candidatos</li>
+                        </ul>
+                        <a class="button button-primary" href="#empresa/cadastro">Quero encontrar talentos</a>
+                    </div>
+                    <div class="company-message">
+                        <img class="company-message-mark" src="assets/figma-06.svg" alt="">
+                        <h3>Pessoas certas.<br>Novos caminhos.</h3>
+                        <p>De um lado, potencial.<br>Do outro, oportunidades.<br>No meio, a RecrutAqui.</p>
+                        <span class="tag">Recrutamento digital. Conexão humana.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="perguntas">
+                <div class="section-inner faq-layout">
+                    <div class="section-heading">
+                        <p class="eyebrow">PODE PERGUNTAR</p>
+                        <h2>Seu próximo passo, sem dúvidas.</h2>
+                        <p>Informação clara para começar com confiança.</p>
+                    </div>
+                    <div>
+                        <details class="faq-item">
+                            <summary>Preciso pagar para me candidatar?</summary>
+                            <p>Não. O cadastro de candidato e a busca por oportunidades são gratuitos.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Posso procurar vagas remotas?</summary>
+                            <p>Sim. Use os filtros para explorar oportunidades remotas, híbridas ou presenciais.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Como encontro uma vaga para o meu perfil?</summary>
+                            <p>Explore as oportunidades por área e confira a descrição, os requisitos e o modelo de trabalho.</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Como a minha empresa pode participar?</summary>
+                            <p>Cadastre as informações da sua empresa para iniciar o processo demonstrativo de análise.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-strip">
+                <div class="cta-inner">
+                    <div><h2>Seu futuro merece esse encontro.</h2><p>Crie seu perfil e esteja preparado para novas possibilidades.</p></div>
+                    <div class="cta-actions">
+                        <a class="button button-primary" href="#candidato/dados">Criar meu perfil</a>
+                        <a class="button button-outline" href="#empresa/cadastro">Sou empresa</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <a class="brand" href="#inicio" aria-label="RecrutAqui - início">
+                            <img class="brand-mark" src="assets/figma-06.svg" alt="">
+                            <span class="brand-name">Recrut<span>Aqui</span></span>
+                        </a>
+                        <p>A oportunidade certa pode mudar tudo.<br>Vamos encontrar a sua?</p>
+                    </div>
+                    <nav class="footer-col" aria-label="Para candidatos">
+                        <strong>Para candidatos</strong>
+                        <a href="#vagas">Encontrar vagas</a>
+                        <a href="#candidato/dados">Criar meu perfil</a>
+                        <button class="login-link" type="button" data-open-login>Entrar</button>
+                    </nav>
+                    <nav class="footer-col" aria-label="Para empresas">
+                        <strong>Para empresas</strong>
+                        <a href="#para-empresas">Encontrar talentos</a>
+                        <a href="#empresa/cadastro">Divulgar uma vaga</a>
+                    </nav>
+                    <nav class="footer-col" aria-label="Sobre a RecrutAqui">
+                        <strong>Sobre</strong>
+                        <a href="#como-funciona">Como funciona</a>
+                        <a href="#perguntas">Perguntas frequentes</a>
+                    </nav>
+                </div>
+                <div class="footer-bottom">
+                    <span>© 2026 RecrutAqui. Projeto conceitual de uma agência fictícia.</span>
+                    <div class="footer-legal"><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a></div>
+                </div>
+            </div>
+        </footer>
+
+        <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+            <button class="dialog-close" type="button" aria-label="Fechar" data-close-login>×</button>
+            <p class="eyebrow">ACESSO À PLATAFORMA</p>
+            <h2 id="login-title">Entrar na RecrutAqui</h2>
+            <p>Este protótipo é demonstrativo e não possui autenticação.</p>
+            <form id="login-form">
+                <div class="field">
+                    <label for="login-email">E-mail</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field" style="margin-top: 16px">
+                    <label for="login-password">Senha</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <p class="dialog-status" id="login-status" role="status"></p>
+                <button class="button button-primary" type="submit">Continuar</button>
+                <a class="button button-outline" style="margin-left: 8px" href="#candidato/dados">Criar meu perfil</a>
+            </form>
+        </dialog>
+    </template>
     <script src="JS/script.js" defer></script>
 </body>
 </html>
